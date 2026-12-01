@@ -1,0 +1,358 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rise}[2]{(#1)^{\overline{#2}}}
+
+\title[Gaussian limits for longer cycles in preferential attachment]{Logarithmic variances and Gaussian limits for longer cycle counts in preferential attachment}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 60F05, 60C05}
+\keywords{preferential attachment, cycle counts, central limit theorem, Poisson approximation, Beta urn environment, Stein's method}
+
+\begin{document}
+
+\begin{abstract}
+Consider the sequential affine preferential attachment multigraph started from two vertices joined by $m \ge 2$ parallel edges, with fixed positive offset $\delta > 0$. For every fixed simple cycle length $\ell \ge 4$, we prove that the physical-edge cycle count $C_{\ell, n}$ satisfies $\mathbb{E} C_{\ell, n} \sim \kappa_\ell \log n$ and $\operatorname{Var}(C_{\ell, n}) = \mathbb{E} C_{\ell, n} + O(1) \sim \kappa_\ell \log n$, with an explicit finite ranked-cycle formula for $\kappa_\ell > 0$. We further prove a total-variation Poisson approximation $d_{\mathrm{TV}}(\mathcal{L}(C_{\ell, n}), \operatorname{Poisson}(\mathbb{E} C_{\ell, n})) = O((\log n)^{-1/2})$ and a central limit theorem for $(C_{\ell, n} - \mathbb{E} C_{\ell, n}) / \sqrt{\operatorname{Var}(C_{\ell, n})}$, resolving Open Question~8.4 of Dey and Terlov (2026) in the positive-offset sequential regime. The proof conditions on an independent Beta environment, controls disjoint-cycle covariances and overlapping multigraph diagrams uniformly, and applies a self-contained conditional Stein Poisson bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Start at time $2$ with vertices $1$ and $2$ connected by $m \ge 2$ distinguishable parallel edges. At each integer step $j \ge 3$, vertex $j$ attaches $m$ distinguishable outgoing edge slots sequentially to vertices in $\{1, \dots, j - 1\}$, choosing each endpoint with probability proportional to its current degree plus a fixed positive offset $\delta > 0$, updating the chosen endpoint's degree immediately after each slot (while vertex $j$ itself becomes eligible only after all $m$ slots are placed). For a fixed integer $\ell \ge 4$, let $C_{\ell, n}$ count simple cycles on $\ell$ distinct vertices in the resulting multigraph on $[n] = \{1, \dots, n\}$, distinguishing choices of physical parallel edges on each side while identifying cyclic rotations and reversals.
+
+Garavaglia and Stegehuis~\cite[Theorem~2.2]{GS2019} established two-sided expectation orders for subgraphs in preferential attachment, showing in particular that cycle expectations grow logarithmically ($\Theta(\log n)$) when $\delta > 0$. Dey and Terlov~\cite[Theorem~1.3]{DT2026} proved that triangle counts ($\ell = 3$) have variance $\Theta(\log n)$ and satisfy a Gaussian limit at Wasserstein rate $O((\log n)^{-1/2})$ for $\delta > 0$, and asked in~\cite[Open Question~8.4]{DT2026} whether longer cycle counts ($\ell \ge 4$) likewise satisfy distributional Gaussian limits. (Note that~\cite[Lemma~3.5]{DT2026} displays an order-one positive-offset cycle mean conflicting with~\cite[Lemma~3.2]{DT2026}; our proof proceeds directly from the independent Beta representation of Berger, Borgs, Chayes, and Saberi~\cite[Theorem~2.1]{BBCS2014} without relying on~\cite{DT2026}.) Here we resolve Open Question~8.4 for every fixed $m \ge 2$, $\delta > 0$, and $\ell \ge 4$, proving exact leading mean and variance asymptotics together with a quantitative total variation (TV) Poisson approximation and central limit theorem (CLT).
+
+Set
+\[
+D = 2 m + \delta, \qquad a = m + \delta, \qquad \beta = \frac{a}{D} \in \Bigl(\frac{1}{2}, 1\Bigr), \qquad \eta = 2 \beta - 1 = \frac{\delta}{D} > 0.
+\]
+Let $\mathcal{H}_\ell$ be the set of $(\ell - 1)! / 2$ undirected cycles on the ranked vertex set $[\ell]$. For $H \in \mathcal{H}_\ell$, orient each edge from larger to smaller rank, and write $d_r$ and $o_r$ ($d_r + o_r = 2$) for the numbers of neighbors of rank $r$ having larger and smaller rank, respectively. Define the rank-cut sizes and kernel amplitude by
+\[
+b_r(H) = \#\bigl\{\{u, v\} \in E(H) : u \le r < v\bigr\} \quad (1 \le r < \ell), \qquad
+A_H = \prod_{r = 1}^\ell \frac{\fall{m}{o_r} \rise{a}{d_r}}{D^{d_r}},
+\]
+where $\fall{x}{r}$ and $\rise{x}{r}$ denote falling and rising factorials (equal to $1$ when $r = 0$), and every $b_r(H)$ is a positive even integer.
+
+\begin{theorem}[Logarithmic variance, Poisson approximation, and CLT for $\ell$-cycles]\label{thm:main}
+Fix integers $m \ge 2$, $\ell \ge 4$, and a real offset $\delta > 0$, and define
+\begin{equation}\label{eq:kappa}
+\kappa_\ell = \sum_{H \in \mathcal{H}_\ell} \frac{A_H}{\prod_{r = 1}^{\ell - 1} (\eta b_r(H) / 2)} > 0.
+\end{equation}
+With $\mu_n = \E C_{\ell, n}$ and $\TV$ denoting total variation distance (supremum over events), as $n \to \infty$,
+\begin{align}
+\mu_n &\sim \kappa_\ell \log n, \qquad \Var C_{\ell, n} = \mu_n + O(1) \sim \kappa_\ell \log n, \label{eq:moments} \\
+\TV\bigl(\mathcal{L}(C_{\ell, n}), \Poi(\mu_n)\bigr) &= O\bigl((\log n)^{-1/2}\bigr), \qquad \frac{C_{\ell, n} - \mu_n}{\sqrt{\Var C_{\ell, n}}} \xrightarrow{\;d\;} N(0, 1). \label{eq:clt}
+\end{align}
+\end{theorem}
+
+If $k(H)$ counts local minima of $H$ in the rank order (so $k(H)$ local maxima have $(d_r, o_r) = (0, 2)$, $k(H)$ local minima have $(2, 0)$, and $\ell - 2 k(H)$ vertices have $(1, 1)$), then $A_H = (m a / D)^{\ell - 2 k(H)} (m(m - 1) a(a + 1) / D^2)^{k(H)}$. For $4$-cycles, two ranked orderings have cut profile $(2, 2, 2)$ ($k = 1$) and one has $(2, 4, 2)$ ($k = 2$), giving explicitly
+\begin{equation}\label{eq:k4}
+\kappa_4 = \frac{2 A_1 + A_2 / 2}{\eta^3}, \qquad A_1 = \frac{m^3(m - 1) a^3(a + 1)}{D^4}, \qquad A_2 = \frac{m^2(m - 1)^2 a^2(a + 1)^2}{D^4}
+\end{equation}
+(for example, $\kappa_4(2, 1) = 2016 / 5 = 403.2$; Figure~\ref{fig:kappa}).
+
+Intuitively, why do longer cycles of every fixed length $\ell \ge 4$ become asymptotically Poisson—and hence Gaussian—around $\kappa_\ell \log n$ once $\delta > 0$? Conditioning on the independent Beta urn variables $\psi = (\psi_t)_{t \ge 1}$ of~\cite{BBCS2014} decouples all edge slots across vertices, turning $C_{\ell, n}$ into a sum of conditionally local indicators whose dependency graph connects only configurations sharing a source slot. Every overlapping pair of cycles merges into a connected multigraph of minimum degree at least $2$ with strictly more edges than vertices ($e \ge v + 1$), whose expected total weight stays $O(1)$ uniformly in $n$ because $\beta > 1/2$ makes every proper rank suffix strictly summable (Lemma~\ref{lem:sum}). Meanwhile, although vertex-disjoint cycles are not unconditionally independent before conditioning on $\psi$, their relative Beta-moment covariance decays as $O(1 / \max(i, j))$ in their minimum labels (Lemma~\ref{lem:cov}), bounding the variance of the conditional mean $\lambda_n = \E[C_{\ell, n} \mid \psi]$ by $O(1)$ (Proposition~\ref{prop:lambda}). Combining bounded environment fluctuation with bounded conditional overlap via Stein's method (Lemma~\ref{lem:stein}) yields both $\Var C_{\ell, n} = \mu_n + O(1)$ and the $O((\log n)^{-1/2})$ Poisson--Gaussian limit. Table~\ref{tab:notation} summarizes the notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (all implicit constants may depend on fixed $m, \delta, \ell$).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.24\textwidth}p{.70\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$m, \delta, n, \ell$ & Out-degree $m \ge 2$, positive offset $\delta > 0$, vertex count $n$, and cycle length $\ell \ge 4$ \\
+$D, a, \beta, \eta$ & $2 m + \delta$, $m + \delta$, $a / D \in (1/2, 1)$, and $2 \beta - 1 = \delta / D > 0$ \\
+$C_{\ell, n}, \mu_n, \kappa_\ell$ & Physical-edge $\ell$-cycle count, mean $\E C_{\ell, n}$, and logarithmic coefficient~\eqref{eq:kappa} \\
+$\mathcal{H}_\ell, d_r, o_r, b_r$ & Ranked cycles on $[\ell]$, larger/smaller neighbor counts, and rank-cut sizes \\
+$\psi_t, \theta_{ij}, M_t(r, s)$ & Independent Beta variables, conditional edge probabilities~\eqref{eq:theta}, and mixed moments \\
+$P_H(\boldsymbol{i}), q_r, s_r$ & Motif probability monomial, exponent $(1 - \beta) d_r + \beta o_r$, and prefix deficit $\eta b_r / 2$ \\
+$X_\alpha, p_\alpha, \lambda_n, N_\alpha$ & Configuration indicator, conditional mean $\E[X_\alpha \mid \psi]$, $\sum_\alpha p_\alpha$, and slot neighborhood \\
+$B_1, B_2$ & Conditional Stein dependency sums~\eqref{eq:B} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_ranked_cycle_constant_kappa.pdf}
+\caption{Exact logarithmic coefficients $\kappa_\ell$ from~\eqref{eq:kappa} for $0.2 < \delta < 4$, $m \in \{2, 3\}$, and $\ell \in \{4, 5\}$ (with the triangle formula~\eqref{eq:k3} dotted for comparison and $\kappa_4(2, 1) = 2016/5$ marked).}
+\label{fig:kappa}
+\end{figure}
+
+\section{Beta urn representation and connected diagram estimates}\label{sec:env}
+
+We first record a direct finite-history verification of the Beta representation~\cite[Theorem~2.1]{BBCS2014} matching our two-vertex $m$-edge seed convention.
+
+\begin{lemma}[Independent Beta environment~\cite{BBCS2014}]\label{lem:urn}
+Let $\psi_1 = 1$ and, independently for $t \ge 2$, let $\psi_t \sim \operatorname{Beta}(a, D(t - 1) - m)$. Conditional on $\psi = (\psi_t)_{t \ge 1}$, let every slot $(j, s)$ ($j \ge 3$, $1 \le s \le m$) choose endpoint $i < j$ independently with probability
+\begin{equation}\label{eq:theta}
+\theta_{ij} = \psi_i \prod_{i < t < j} (1 - \psi_t),
+\end{equation}
+while the $m$ slots at vertex $2$ attach to vertex $1$. Then the resulting random multigraph has the exact sequential preferential attachment law.
+\end{lemma}
+
+\begin{proof}
+Because $\psi_1 = 1$, $\sum_{i = 1}^{j - 1} \theta_{ij} = 1$ telescopes identically. Fix a complete attachment history through time $n$. Let $h_i$ be the number of incoming edges received by vertex $i$ from vertices $j \ge \max(3, i + 1)$. Before vertex $j \ge 3$ attaches, the sum of weights of vertices $1, \dots, j - 1$ is $D(j - 1) - 2 m$, so direct sequential multiplication assigns this history probability
+\begin{equation}\label{eq:history}
+\frac{\prod_{i = 1}^n \rise{a}{h_i}}{\prod_{j = 3}^n \rise{D(j - 1) - 2 m}{m}}.
+\end{equation}
+On the Beta side, let $L_t$ ($2 \le t < n$, $L_n = 0$) count edges from $\{t + 1, \dots, n\}$ to $\{1, \dots, t\}$. In the conditional likelihood, $\psi_t$ carries exponent $h_t$ and $1 - \psi_t$ carries exponent $L_t - h_t$, where $L_2 - h_2 = h_1$ and $L_t - h_t = L_{t - 1} - m$ for $t \ge 3$. Integrating over $\psi_t$ via the exact Beta mixed moment
+\begin{equation}\label{eq:mixed}
+M_t(r, s) := \E\bigl[\psi_t^r (1 - \psi_t)^s\bigr] = \frac{\rise{a}{r} \rise{D(t - 1) - m}{s}}{\rise{D t - 2 m}{r + s}} \qquad (t \ge 2),
+\end{equation}
+each denominator $\rise{D t - 2 m}{L_t} = \rise{D t - 2 m}{m} \rise{D t - m}{L_t - m}$ (as $L_t \ge m$ for $t < n$) cancels $\rise{D t - m}{L_{t + 1} - h_{t + 1}}$ from step $t + 1$, leaving~\eqref{eq:history} identically.
+\end{proof}
+
+For any ordered loopless multigraph $H$ on $[v]$ and increasing labels $\boldsymbol{i} = (i_1 < \cdots < i_v)$, define the edge-probability monomial $P_H(\boldsymbol{i}) = \prod_{\{r, s\} \in E(H),\, r < s} \theta_{i_r i_s}$ and vertex exponents $q_r = (1 - \beta) d_r + \beta o_r$ (counting edge multiplicity in $d_r, o_r$).
+
+\begin{lemma}[Uniform monomial asymptotics]\label{lem:kernel}
+For each fixed multigraph $H$ on $[v]$, there exist constants $0 < c_H \le C_H < \infty$ such that for all $1 \le i_1 < \cdots < i_v$,
+\begin{equation}\label{eq:comparable}
+c_H \prod_{r = 1}^v i_r^{-q_r} \le \E P_H(\boldsymbol{i}) \le C_H \prod_{r = 1}^v i_r^{-q_r}.
+\end{equation}
+Moreover, uniformly over all $2 \le i_1 < \cdots < i_v$,
+\begin{equation}\label{eq:asymp}
+\E P_H(\boldsymbol{i}) = \Bigl(\prod_{r = 1}^v \frac{\rise{a}{d_r}}{D^{d_r}}\Bigr) \prod_{r = 1}^v i_r^{-q_r} \bigl(1 + O(i_1^{-1})\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Factor $\E P_H(\boldsymbol{i}) = \prod_t M_t(r_t, s_t)$, where $r_t$ is nonzero only at the $v$ selected labels and $s_t$ counts edges strictly straddling $t$ (all bounded in terms of $H$). Expanding~\eqref{eq:mixed} gives uniformly for bounded $r, s \ge 0$:
+\[
+M_t(0, s) = 1 - \frac{\beta s}{t} + O(t^{-2}), \qquad \frac{M_t(r, s)}{M_t(0, s)} = \frac{\rise{a}{r}}{(D t)^r}\bigl(1 + O(t^{-1})\bigr).
+\]
+Accumulating the $O(t^{-2})$ errors over $t \ge i_1$ and the finitely many $O(t^{-1})$ endpoint errors contributes $1 + O(i_1^{-1})$. Using $\sum_{i < t < j} t^{-1} = \log(j / i) + O(i^{-1})$ for each edge yields $\prod_r i_r^{-d_r} \prod_{r < s} (i_r / i_s)^\beta = \prod_r i_r^{-((1 - \beta) d_r + \beta o_r)}$, proving~\eqref{eq:asymp}. Positivity of finitely many small-$t$ factors and the replacement $\psi_1 = 1$ when $i_1 = 1$ yield~\eqref{eq:comparable}.
+\end{proof}
+
+\begin{lemma}[Summation of connected minimum-degree-two diagrams]\label{lem:sum}
+Let $H$ be a connected multigraph on $[v]$ with $e$ edges and minimum degree at least $2$. Then for every $i \ge 1$,
+\begin{equation}\label{eq:minsum}
+\sum_{i = i_1 < i_2 < \cdots < i_v < \infty} \E P_H(\boldsymbol{i}) \le C_H i^{v - 1 - e},
+\end{equation}
+and the same bound holds for the power kernel $\prod_r i_r^{-q_r}$. In particular, the sum through $n$ is $O(\log n)$ when $H$ is a cycle ($e = v$) and is $O(1)$ uniformly in $n$ whenever $H$ is not a cycle ($e \ge v + 1$).
+\end{lemma}
+
+\begin{proof}
+For any nonempty proper suffix $S = \{r, \dots, v\}$ ($2 \le r \le v$) with $b \ge 1$ crossing edges from $S^c$ to $S$, each internal edge of $S$ contributes $(1 - \beta) + \beta = 1$ to $\sum_{s \in S} q_s$ and each crossing edge contributes $\beta$, so
+\begin{equation}\label{eq:suffix}
+\sum_{s = r}^v q_s - |S| = \frac{1}{2} \sum_{s \in S} (\deg_H(s) - 2) + (\beta - 1/2) b > 0,
+\end{equation}
+because $\deg_H(s) \ge 2$, $b \ge 1$ (connectedness), and $\beta > 1/2$. Summing iteratively from $i_v$ down to $i_2$ via $\sum_{j > i} j^{-p} \le C_p i^{1 - p}$ ($p > 1$) leaves exponent $v - 1 - \sum_{s = 1}^v q_s = v - 1 - e$, proving~\eqref{eq:minsum}. Since $2 e = \sum \deg_H(s) \ge 2 v$, we have $e \ge v$, with equality if and only if $H$ is a cycle.
+\end{proof}
+
+\subsection*{Leading mean asymptotic}
+For each ranked cycle $H \in \mathcal{H}_\ell$, there are $\prod_{r = 1}^\ell \fall{m}{o_r}$ ways to assign distinct outgoing slots. By Lemmas~\ref{lem:kernel} and~\ref{lem:sum}, labels with $i_1 = 1$ contribute $O(1)$, and the error in~\eqref{eq:asymp} sums to $O(\sum_{i \ge 2} i^{-2}) = O(1)$. For the power kernel, define $s_r = r - \sum_{u = 1}^r q_u$ ($1 \le r < \ell$). Since $\sum_{u = 1}^\ell q_u = \ell$, applying~\eqref{eq:suffix} to the complementary suffix gives $s_r = (\beta - 1/2) b_r(H) = \eta b_r(H) / 2 > 0$. By induction on $r < \ell$,
+\[
+\sum_{1 \le i_1 < \cdots < i_r < j} \prod_{u = 1}^r i_u^{-q_u} \sim \frac{j^{s_r}}{s_1 \cdots s_r},
+\]
+and at $r = \ell - 1$, multiplying by $j^{-q_\ell} = j^{-s_{\ell - 1} - 1}$ and summing over $j \le n$ gives
+\[
+\frac{\log n}{\prod_{r = 1}^{\ell - 1} (\eta b_r(H) / 2)}.
+\]
+Summing over $H \in \mathcal{H}_\ell$ yields $\mu_n \sim \kappa_\ell \log n$ with~\eqref{eq:kappa}.
+
+\section{Variance of the conditional mean and conditional overlap}\label{sec:var}
+
+Write $C_{\ell, n} = \sum_\alpha X_\alpha$, where $\alpha$ ranges over slot-specified cycle configurations (each unoriented vertex cycle with distinct outgoing slots at each vertex, including vertex $2$'s deterministic slots), $p_\alpha = \E[X_\alpha \mid \psi]$, and $\lambda_n = \E[C_{\ell, n} \mid \psi] = \sum_\alpha p_\alpha$. Let $N_\alpha$ be the set of configurations sharing at least one source slot with $\alpha$ (including $\alpha$ itself). Conditional on $\psi$, $X_\alpha$ is independent of $\{X_\gamma : \gamma \notin N_\alpha\}$, while configurations assigning the same slot to different targets have $X_\alpha X_\gamma = 0$.
+
+\begin{lemma}[Disjoint-cycle environment covariance]\label{lem:cov}
+Let $P$ and $Q$ be the probability monomials of two $\ell$-cycles with disjoint vertex sets and minimum labels $i, j$. Then
+\begin{equation}\label{eq:cov}
+|\Cov(P, Q)| \le \frac{C}{\max(i, j)} \E P \, \E Q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Without loss of generality $i < j$ (so $j \ge 2$). Factor $R = \E[P Q] / (\E P \, \E Q) = \prod_{t \ge j} R_t$ over the independent Beta variables $\psi_t$ (at $t < j$, $Q$ has no factor). Because the two vertex sets are disjoint, at each $t \ge j$ at most one monomial has a positive exponent $r$ on $\psi_t$. Expanding~\eqref{eq:mixed}:
+\begin{itemize}
+\item When neither cycle uses $t$ as an older endpoint, $R_t = M_t(0, s + u) / (M_t(0, s) M_t(0, u)) = 1 + O(t^{-2})$ (the $O(t^{-1})$ terms cancel identically).
+\item At the at most $2 \ell$ labels $t \ge j$ where one cycle has an older endpoint, $R_t = M_t(r, s + u) / (M_t(r, s) M_t(0, u)) = 1 + O(t^{-1})$.
+\end{itemize}
+Because every $R_t > 0$, taking logarithms gives $|\log R| \le C \sum_{t \ge j} t^{-2} + C(2\ell / j) \le C' / j$, hence $|R - 1| \le C'' / j$, proving~\eqref{eq:cov}.
+\end{proof}
+
+\begin{proposition}[Bounded variance of the conditional mean]\label{prop:lambda}
+We have $\Var \lambda_n = O(1)$ uniformly in $n$.
+\end{proposition}
+
+\begin{proof}
+Expand $\Var \lambda_n = \sum_{\alpha, \gamma} \Cov(p_\alpha, p_\gamma)$. If $\alpha$ and $\gamma$ share at least one vertex, the union of their edge multisets (retaining duplicates) is a connected multigraph of minimum degree at least $2$ with $2 \ell$ edges and at most $2 \ell - 1$ vertices; by Lemmas~\ref{lem:kernel} and~\ref{lem:sum}, both $\E[p_\alpha p_\gamma]$ and $\E p_\alpha \E p_\gamma$ sum to $O(1)$ across all overlapping pairs. For vertex-disjoint pairs, Lemma~\ref{lem:sum} bounds the sum of $\E p_\alpha$ with minimum label $i$ by $C / i$, so Lemma~\ref{lem:cov} bounds the total disjoint covariance by
+\[
+C \sum_{i, j \ge 1} \frac{1}{i j \max(i, j)} \le 2 C \sum_{j \ge 1} \frac{1 + \log j}{j^2} < \infty. \qedhere
+\]
+\end{proof}
+
+Define the conditional Stein dependency sums
+\begin{equation}\label{eq:B}
+B_1 = \sum_\alpha \sum_{\gamma \in N_\alpha} p_\alpha p_\gamma, \qquad
+B_2 = \sum_\alpha \sum_{\gamma \in N_\alpha \setminus \{\alpha\}} \E[X_\alpha X_\gamma \mid \psi].
+\end{equation}
+
+\begin{proposition}[Bounded conditional overlap and variance asymptotic]\label{prop:B}
+We have $\E B_1 + \E B_2 = O(1)$ and $\Var C_{\ell, n} = \mu_n + O(1)$.
+\end{proposition}
+
+\begin{proof}
+Every pair $(\alpha, \gamma)$ in $B_1$ shares a source vertex, so retaining both edge multisets gives a connected multigraph with $2 \ell$ edges, at most $2 \ell - 1$ vertices, and minimum degree at least $2$; Lemma~\ref{lem:sum} gives $\E B_1 = O(1)$. In $B_2$, incompatible pairs vanish; for any compatible pair $\gamma \ne \alpha$, merging shared physical edges (same source slot and target) once while keeping distinct slots separate yields a connected multigraph of minimum degree at least $2$ that cannot be a single cycle (a connected $2$-regular graph supports only one cycle edge set, whereas $\gamma \ne \alpha$). Hence $e \ge v + 1$, and Lemma~\ref{lem:sum} gives $\E B_2 = O(1)$.
+
+Conditional independence outside $N_\alpha$ yields $\Var(C_{\ell, n} \mid \psi) - \lambda_n = B_2 - B_1$. Taking expectations and combining with Proposition~\ref{prop:lambda} via $\Var C_{\ell, n} = \E \Var(C_{\ell, n} \mid \psi) + \Var \lambda_n$ proves $\Var C_{\ell, n} = \mu_n + O(1)$.
+\end{proof}
+
+\section{Conditional Poisson approximation and proof of Theorem~\ref{thm:main}}\label{sec:stein}
+
+\begin{lemma}[Local Stein Poisson approximation]\label{lem:stein}
+Let $\{X_\alpha\}$ be a finite family of Bernoulli random variables with local dependency neighborhoods $N_\alpha$ ($X_\alpha$ independent of $\{X_\gamma : \gamma \notin N_\alpha\}$). Put $W = \sum_\alpha X_\alpha$, $\lambda = \E W > 0$, $B_1 = \sum_\alpha \sum_{\gamma \in N_\alpha} p_\alpha p_\gamma$, and $B_2 = \sum_\alpha \sum_{\gamma \in N_\alpha \setminus \{\alpha\}} \E[X_\alpha X_\gamma]$. Then
+\[
+\TV\bigl(\mathcal{L}(W), \Poi(\lambda)\bigr) \le \min\Bigl(1, \frac{3}{\sqrt{\lambda}}\Bigr)(B_1 + B_2).
+\]
+\end{lemma}
+
+\begin{proof}
+For any event indicator $h : \mathbb{Z}_{\ge 0} \to \{0, 1\}$, let $Y_t^k \stackrel{d}{=} \operatorname{Bin}(k, e^{-t}) + \Poi(\lambda(1 - e^{-t}))$ be the immigration--death process started from $k$, and put $g(k) = -\int_0^\infty (\E h(Y_t^k) - \E h(Z))\,\mathrm{d}t$ ($Z \sim \Poi(\lambda)$). Then $f(k) = g(k) - g(k - 1)$ ($k \ge 1$, $f(0) = f(1)$) solves the Stein equation $\lambda f(k + 1) - k f(k) = h(k) - \E h(Z)$. Coupling initial populations $k - 1, k, k + 1$ with two extra independent survivors gives, for $k \ge 1$,
+\[
+|f(k + 1) - f(k)| \le \int_0^\infty e^{-2 t} \bigl|\E \Delta^2 h(V_t + Q_t)\bigr|\,\mathrm{d}t,
+\]
+with $V_t \sim \operatorname{Bin}(k - 1, e^{-t})$ independent of $Q_t \sim \Poi(\nu)$, $\nu = \lambda(1 - e^{-t})$. Since $\TV(\mathcal{L}(Q + 1), \mathcal{L}(Q)) = \frac{1}{2}\E|Q / \nu - 1| \le (2\sqrt{\nu})^{-1}$ and convolution contracts $\TV$, we have $|\E \Delta^2 h(V_t + Q_t)| \le \min(2, 2 / \sqrt{\nu})$. Substituting $u = e^{-t}$ gives $\|\Delta f\|_\infty \le \min\bigl(1, \frac{2}{\sqrt{\lambda}} \int_0^1 \frac{u}{\sqrt{1 - u}}\,\mathrm{d}u\bigr) = \min\bigl(1, \frac{8}{3\sqrt{\lambda}}\bigr) \le \min(1, 3 / \sqrt{\lambda})$.
+
+Setting $W_\alpha = \sum_{\gamma \notin N_\alpha} X_\gamma$, independence cancels $p_\alpha \E f(W_\alpha + 1) - \E[X_\alpha f(W_\alpha + 1)]$, leaving
+\[
+\bigl|\E h(W) - \E h(Z)\bigr| = \bigl|\E[\lambda f(W + 1) - W f(W)]\bigr| \le \|\Delta f\|_\infty(B_1 + B_2). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:stein} conditional on $\psi$. On $G_n = \{\lambda_n \ge \mu_n / 2\}$, Chebyshev's inequality and Proposition~\ref{prop:lambda} give $\Pr(G_n^c) \le 4 \Var(\lambda_n) / \mu_n^2 = O(\mu_n^{-2})$. Hence Proposition~\ref{prop:B} gives
+\begin{equation}\label{eq:mix}
+\E \TV\bigl(\mathcal{L}(C_{\ell, n} \mid \psi), \Poi(\lambda_n)\bigr) \le \frac{4 \Var \lambda_n}{\mu_n^2} + \frac{3\sqrt{2}}{\sqrt{\mu_n}} \E(B_1 + B_2) = O(\mu_n^{-1/2}).
+\end{equation}
+For any $s, t \ge 0$, integrating the derivative norm $\frac{1}{2}\sum_k |\partial_u \Pr(\Poi(u) = k)| \le (2\sqrt{u})^{-1}$ gives $\TV(\Poi(s), \Poi(t)) \le |\sqrt{s} - \sqrt{t}|$. Consequently,
+\begin{align*}
+\E \TV\bigl(\Poi(\lambda_n), \Poi(\mu_n)\bigr)
+&\le \E\bigl|\sqrt{\lambda_n} - \sqrt{\mu_n}\bigr| \\
+&\le \frac{\E|\lambda_n - \mu_n|}{\sqrt{\mu_n}}
+\le \frac{\sqrt{\Var \lambda_n}}{\sqrt{\mu_n}} = O(\mu_n^{-1/2}).
+\end{align*}
+Combining mixture convexity with~\eqref{eq:mix} gives the unconditional bound
+\[
+\TV\bigl(\mathcal{L}(C_{\ell, n}), \Poi(\mu_n)\bigr) = O\bigl((\log n)^{-1/2}\bigr).
+\]
+Since $(Z_n - \mu_n) / \sqrt{\mu_n} \xrightarrow{d} N(0, 1)$ for $Z_n \sim \Poi(\mu_n)$ and $\Var C_{\ell, n} = \mu_n + O(1)$, the limit~\eqref{eq:clt} follows.
+\end{proof}
+
+\section{Triangle normalization note, computations, and scope}\label{sec:audit}
+
+Applying the same mean calculation to $\ell = 3$ yields
+\begin{equation}\label{eq:k3}
+\kappa_3 = \frac{m^2(m - 1) a^2(a + 1)}{D \delta^2},
+\end{equation}
+confirmed independently by the exact recurrence $h_{k + 1} = M_k(0, 2) h_k + M_k(2, 0)$, $g_{k + 1} = M_k(0, 2) g_k + M_k(1, 1) h_k$ ($\E C_{3, n} = m^2(m - 1)\sum_{k = 3}^n g_k$) and by the uniform-attachment limit $\lim_{\delta \to \infty} \kappa_3 = m^2(m - 1)$. We note that the printed positive-offset triangle constants in~\cite[Theorem~2.5]{GS2019} and~\cite[Remark~1.4]{DT2026} omit one factor of $a = m + \delta$.
+
+Three standalone Python scripts archived in the public repository verify the exact rational histories, Beta integration scan, and Stein constants (strictly as numerical evidence, never substituting for the proofs above): \texttt{explore.py} enumerates all sequential edge histories ($36$ at $n = 4$, $576$ at $n = 5$, $14{,}400$ at $n = 6$ for $m = 2, \delta = 1$) in exact rational arithmetic and matches them against Beta monomial integration (e.g., $\E C_{4, 4} = 8/11$, $\Var C_{4, 4} = 1224/847$, $\E C_{4, 5} = 2379/1309$, $\E C_{5, 5} = 774/1309$); \texttt{audit\_extra.py} runs exact Beta scans through $n = 10^5$ and checks non-independence of disjoint cycles (exact covariance $-3740907 / 1527853238912$ for $(1, 3, 5, 7, 1)$ and $(2, 4, 6, 8, 2)$); and \texttt{audit\_probability.py} checks the Stein factor and Poisson smoothing bounds. Figures~\ref{fig:moments} and~\ref{fig:normal} illustrate finite-size moments (highlighting pre-asymptotic behavior at $n \le 10^5$) and 2,000 sequential simulations alongside the finite-$n$ conditional TV bound~\eqref{eq:mix}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_exact_moments_and_beta_environment.pdf}
+\caption{Exact finite-size $4$-cycle moments for $m = 2, \delta = 1$. (a) Exact rational history enumeration ($n \le 6$). (b)--(d) Exact Beta integration scans through $n = 10^5$ illustrating slow pre-asymptotic approach toward $\kappa_4 = 403.2$.}
+\label{fig:moments}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_conditional_poisson_tv_and_clt.pdf}
+\caption{Empirical $4$-cycle normalization ($m = 2, \delta = 1$, 2,000 sequential paths normalized by exact integrated moments) and quantitative conditional TV bound. (a)--(b) Empirical CDFs and normal Q--Q plots. (c) Finite-$n$ upper expression $U_n = 4\Var(\lambda_n)/\mu_n^2 + 3\sqrt{2}\E(B_1+B_2)/\sqrt{\mu_n}$ and reference rate $(\log n)^{-1/2}$.}
+\label{fig:normal}
+\end{figure}
+
+Theorem~\ref{thm:main} holds for fixed $m \ge 2$, $\delta > 0$, and $\ell \ge 4$ (for $m = 1$ the graph is a tree and $C_{\ell, n} \equiv 0$, while constants diverge as $\delta \downarrow 0$). Open questions include extending the CLT to nonpositive offsets $\delta \le 0$, growing cycle lengths $\ell = \ell(n)$, instantaneous attachment, and sharp total-variation or local limit rates.
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the independent Beta urn representation of N.~Berger, C.~Borgs, J.~T.~Chayes, and A.~Saberi~\cite{BBCS2014}, the subgraph expectation asymptotics of A.~Garavaglia and C.~Stegehuis~\cite{GS2019}, and the triangle CLT and longer-cycle open question of P.~S.~Dey and G.~Terlov~\cite{DT2026}. While the Beta environment and logarithmic cycle-mean order were known previously, the explicit ranked-cycle constant~\eqref{eq:kappa}, the disjoint-cycle relative covariance bound (Lemma~\ref{lem:cov}), boundedness of $\Var \lambda_n$ (Proposition~\ref{prop:lambda}), the conditional overlap variance asymptotic (Proposition~\ref{prop:B}), and the $O((\log n)^{-1/2})$ Poisson TV and Gaussian limit for all $\ell \ge 4$ (Theorem~\ref{thm:main}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/pa-longer-cycle-gaussian-limits}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{explore.py}, \texttt{audit\_extra.py}, and \texttt{audit\_probability.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{BBCS2014,GS2019,DT2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample and boundary-case checks (including demonstrating non-zero unconditional covariance between disjoint cycles and checking the $m = 1$ tree boundary), exact-rational Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as assuming unconditional independence of vertex-disjoint cycles or omitting slot-conflict pairs from $N_\alpha$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and arXiv preprints of~\cite{BBCS2014,GS2019,DT2026}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using exact rational arithmetic and Beta-moment scans across 15012 cases of complete sequential histories ($4 \le n \le 6$, $m \in \{2, 3\}$, $3 \le \ell \le 5$), exact Beta integration scans through $n \le 10^5$ across 357 diagram types, Stein-factor checks, and 2000 illustrative Monte Carlo histories, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{9}
+
+\bibitem{BBCS2014}
+N.~Berger, C.~Borgs, J.~T.~Chayes, and A.~Saberi,
+\emph{Asymptotic behavior and distributional limits of preferential attachment graphs},
+Ann. Probab. \textbf{42} (2014), no.~1, 1--40,
+\href{https://doi.org/10.1214/12-AOP755}{doi:10.1214/12-AOP755}, arXiv:1401.2792v1.
+
+\bibitem{GS2019}
+A.~Garavaglia and C.~Stegehuis,
+\emph{Subgraphs in preferential attachment models},
+Adv. in Appl. Probab. \textbf{51} (2019), no.~3, 898--926,
+\href{https://doi.org/10.1017/apr.2019.36}{doi:10.1017/apr.2019.36}, arXiv:1806.10406v1.
+
+\bibitem{DT2026}
+P.~S.~Dey and G.~Terlov,
+\emph{Limiting distributions of triangle counts in linear preferential attachment models},
+arXiv:2605.28776v1, 2026.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
