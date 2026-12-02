@@ -1,6 +1,6 @@
 # Logarithmic variances and Gaussian limits for longer cycle counts in preferential attachment
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 For sequential affine preferential attachment with fixed $m \ge 2$ and $\delta > 0$, we prove that every fixed simple cycle count $C_{\ell, n}$ ($\ell \ge 4$) satisfies:
