@@ -10,7 +10,7 @@ For sequential affine preferential attachment with fixed $m \ge 2$ and $\delta >
 - Quantitative Poisson total-variation approximation $d_{\mathrm{TV}}(\mathcal{L}(C_{\ell, n}), \operatorname{Poisson}(\mathbb{E} C_{\ell, n})) = O((\log n)^{-1/2})$ and a central limit theorem, resolving Open Question 8.4 of Dey and Terlov (2026) in the positive-offset sequential regime.
 
 ## Contents
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF
 - `figures/` — three vector PDF figures
 - `explore.py`, `audit_extra.py`, `audit_probability.py` — standalone exact-rational history enumeration, Beta scan, and Stein-factor verification scripts
 - `LICENSE`, `SHA256SUMS`
